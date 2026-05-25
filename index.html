@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5e6c8">
+  <title>오늘의 급식 · 일산초</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <p class="header-tag">Menu du jour</p>
+      <h1 class="header-title">오늘의 급식</h1>
+      <p class="header-date" id="displayDate">—</p>
+      <p class="header-school" id="schoolName">일산초등학교</p>
+    </header>
+
+    <section class="card-block">
+      <label class="field-label" for="datePicker">날짜</label>
+      <div class="date-bar">
+        <input type="date" class="form-control" id="datePicker">
+        <button type="button" class="btn btn-soft" id="todayBtn">오늘</button>
+      </div>
+    </section>
+
+    <section class="card-block card-meals">
+      <div class="card-top">
+        <h2 class="card-heading" id="menuTitle">메뉴</h2>
+        <button type="button" class="icon-btn" id="refreshBtn" aria-label="새로고침">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      </div>
+
+      <div id="loading" class="status">
+        <span class="status-dot"></span>
+        <span>불러오는 중</span>
+      </div>
+
+      <div id="error" class="status status-err" hidden>
+        <span id="errorText"></span>
+      </div>
+
+      <div id="meals" class="meals" hidden></div>
+    </section>
+
+    <footer class="footer">
+      <a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&SD_SCHUL_CODE=7621086&MLSV_YMD=202605" target="_blank" rel="noopener">NEIS</a>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
